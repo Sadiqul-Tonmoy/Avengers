@@ -1,0 +1,23 @@
+CampusFlow 2.2.2 - account registration database fix
+
+Error resolved: ERR_INVALID_STATE: statement has been finalized
+
+OPTION A - use the complete project
+1) Back up your previous server/data/campusflow.db (and any existing .db-wal/.db-shm files after stopping the backend).
+2) Extract this ZIP and open CampusFlow_2_2_2_Fixed in VS Code.
+3) To keep previously created accounts, copy the old server/data folder into the new project's server/ folder while BOTH backends are stopped. Do NOT copy from a running SQLite process.
+4) Run npm install in the project folder if needed.
+5) Terminal 1: npm run api
+6) Terminal 2: npm start
+7) Visit http://localhost:4300 and create a new account or log in.
+
+OPTION B - small update
+If you are using the previous CampusFlow_2_2_Updated project, replace only:
+  server/local-auth.mjs
+  server/server.mjs
+then restart npm run api. Existing SQLite data stays unchanged.
+
+Test: npm test (backend + import regressions)
+Build: npm run build (Angular frontend; needs npm dependencies installed)
+
+Keep SQLite databases, passwords and private .ics feed URLs out of GitHub.
