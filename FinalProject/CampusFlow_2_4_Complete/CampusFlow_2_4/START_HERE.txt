@@ -1,0 +1,41 @@
+CAMPUSFLOW 2.4 — CONFLICT DETECTION + IMPORT POP-UPS + PERSONAL TO-DO
+
+IMPORTANT: Open the extracted folder containing package.json.
+Do NOT run the old CampusFlow 2.1 copy.
+
+Terminal 1 (backend):
+  npm run api
+
+Terminal 2 (frontend):
+  npm install
+  npm start
+
+Website:  http://localhost:4300
+API:      http://localhost:4310/health
+
+On the website, select "Create account", enter your name/email/password,
+then sign in. Your planner is saved under this CampusFlow account.
+
+HOW TO TRY THE FEATURES:
+- My Account: Save status, sign out, recover previous account data
+- Dashboard: personalised view and quick links
+- Assignments: manual Add/Edit/Delete OR import screenshot (samples/demo_assignment_screenshot.png)
+- Work Shifts: manual Add/Edit/Delete OR import screenshot (samples/demo_shift_screenshot.png)
+- University Connect: .ics link or file imports classes AND recognized assignment deadlines; review the class/exam/assignment choices in a pop-up; screenshot import remains supported. Sample: samples/demo_academic_calendar.ics
+- Calendar and Conflict Alerts: shift/shift, shift/class, shift/exam and class/exam overlaps are flagged
+- To-Do: only your own tasks; assignments are never added automatically
+- Sidebar: scrolls independently to reach every page
+
+TEST WITH TWO ACCOUNTS: add an assignment to account A, sign out,
+register account B and confirm A's assignment isn't visible.
+Then sign back into A; the assignment should be restored.
+
+RUN QUALITY CHECKS:
+  npm test
+  npm run build
+
+STOP OLD SERVERS FIRST if ports 4300/4310 are already in use.
+See README.md and TESTING.md for setup, privacy, and limitations.
+This is a local-development application, NOT publicly deployed.
+
+UPGRADING: STOP both servers; back up your old server/data folder, then copy it to this project while all API servers are stopped. See README.md.

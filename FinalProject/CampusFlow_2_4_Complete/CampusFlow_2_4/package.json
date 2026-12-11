@@ -1,0 +1,43 @@
+{
+  "name": "campusflow-university-connect",
+  "version": "2.4.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve --open --port 4300",
+    "start:custom": "ng serve --open",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "api": "node --experimental-sqlite server/server.mjs",
+    "test:api": "node --experimental-sqlite --test tests/security.test.mjs",
+    "test:ics": "node --test tests/ics-import.test.mjs",
+    "test": "npm run test:api && npm run test:ics && npm run test:ocr-parse && npm run test:calendar-link && npm run test:accounts && npm run test:assignments-ocr && npm run test:sqlite-lifecycle && npm run test:academic && npm run test:conflicts && npm run test:import-ui",
+    "test:ocr-parse": "node --test tests/screenshot-parse.test.mjs",
+    "test:calendar-link": "node --test tests/calendar-link.test.mjs",
+    "test:accounts": "node --experimental-sqlite --test tests/student-accounts.test.mjs",
+    "test:assignments-ocr": "node --experimental-strip-types --test tests/assignment-screenshot.test.mjs",
+    "test:sqlite-lifecycle": "node --experimental-sqlite --expose-gc --test tests/sqlite-statement-lifecycle.test.mjs",
+    "test:academic": "node --test tests/academic-calendar.test.mjs",
+    "test:conflicts": "node --test tests/conflict-rules.test.mjs",
+    "test:import-ui": "node --test tests/import-popup-sources.test.mjs"
+  },
+  "dependencies": {
+    "@angular/animations": "^20.3.0",
+    "@angular/common": "^20.3.0",
+    "@angular/compiler": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "@angular/forms": "^20.3.0",
+    "@angular/platform-browser": "^20.3.0",
+    "@angular/router": "^20.3.0",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "~0.15.1",
+    "@azure/msal-browser": "^4.0.0",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.0",
+    "@angular/cli": "^20.3.0",
+    "@angular/compiler-cli": "^20.3.0",
+    "typescript": "~5.9.2"
+  }
+}

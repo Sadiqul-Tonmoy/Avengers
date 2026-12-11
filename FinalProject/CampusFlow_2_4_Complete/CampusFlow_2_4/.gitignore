@@ -1,0 +1,11 @@
+/node_modules
+/dist
+/.angular
+*.log
+.DS_Store
+# CampusFlow cloud data and configuration
+/server/.env
+/server/data/
+.env
+.env.*
+!.env.example
